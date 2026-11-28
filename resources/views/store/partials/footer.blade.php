@@ -28,14 +28,25 @@
                 </div>
             </div>
 
-            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-sm font-semibold text-slate-700">Kết nối với chúng tôi</p>
+            <div class="mt-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.5h9m-9 4h6m-9 7 2.2-3.3A8 8 0 1 1 18 17.8c-2.8 1.5-6.1 1.2-8.5-.3L4.5 19.5Z"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="text-sm font-bold text-slate-800">Kết nối với chúng tôi</p>
+                        <p class="mt-0.5 text-xs text-slate-500">Theo dõi MIVI FOOD trên mạng xã hội</p>
+                    </div>
+                </div>
                 <div class="flex flex-wrap gap-2">
                     @if (store_setting('facebook'))
                     @include('store.partials.social-icon-link', [
                         'platform' => 'facebook',
                         'href' => store_setting('facebook'),
                         'label' => 'Facebook',
+                        'showLabel' => true,
                     ])
                     @endif
                     @if (store_setting('zalo'))
@@ -43,13 +54,20 @@
                         'platform' => 'zalo',
                         'href' => store_setting('zalo'),
                         'label' => 'Zalo',
+                        'showLabel' => true,
                     ])
                     @endif
                     @if (store_setting('youtube'))
-                    <a href="{{ store_setting('youtube') }}" target="_blank" rel="noopener" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 hover:text-brand" aria-label="Youtube">YT</a>
+                    <a href="{{ store_setting('youtube') }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-full bg-slate-50 px-3 text-sm font-medium text-slate-700 ring-1 ring-slate-200 transition hover:bg-white hover:text-brand hover:shadow-sm" aria-label="YouTube">
+                        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[0.55rem] font-bold text-white">YT</span>
+                        <span>YouTube</span>
+                    </a>
                     @endif
                     @if (store_setting('tiktok'))
-                    <a href="{{ store_setting('tiktok') }}" target="_blank" rel="noopener" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 hover:text-brand" aria-label="TikTok">TT</a>
+                    <a href="{{ store_setting('tiktok') }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-2 rounded-full bg-slate-50 px-3 text-sm font-medium text-slate-700 ring-1 ring-slate-200 transition hover:bg-white hover:text-brand hover:shadow-sm" aria-label="TikTok">
+                        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-[0.55rem] font-bold text-white">TT</span>
+                        <span>TikTok</span>
+                    </a>
                     @endif
                 </div>
             </div>
