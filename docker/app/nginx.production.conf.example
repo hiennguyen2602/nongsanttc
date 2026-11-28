@@ -1,27 +1,8 @@
-# Copy this template to nginx.production.conf on the VPS, then set its domain.
 server {
     listen 8080 default_server;
-    server_name ten-mien-cua-ban;
-
-    location = /healthz {
-        access_log off;
-        default_type text/plain;
-        return 200 "ok\n";
-    }
-
-    location / {
-        return 301 https://$host$request_uri;
-    }
-}
-
-server {
-    listen 8443 ssl;
-    server_name ten-mien-cua-ban;
+    server_name ttc.dinhhien.name.vn;
     root /var/www/html/public;
     index index.php;
-
-    ssl_certificate /etc/letsencrypt/live/ten-mien-cua-ban/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/ten-mien-cua-ban/privkey.pem;
 
     client_max_body_size 50M;
     access_log /dev/stdout;
@@ -35,6 +16,12 @@ server {
     gzip_comp_level 5;
     gzip_min_length 256;
     gzip_types text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
 
     location / {
         try_files $uri $uri/ /index.php?$query_string;

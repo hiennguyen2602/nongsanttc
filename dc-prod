@@ -77,7 +77,7 @@ case "$command" in
       echo "Production Nginx config already exists; leaving it unchanged."
     else
       cp docker/app/nginx.production.conf.example docker/app/nginx.production.conf
-      echo "Created docker/app/nginx.production.conf. Set its domain and certificate paths before deploying."
+      echo "Created docker/app/nginx.production.conf. Review its domain before deploying."
     fi
     ;;
   deploy)

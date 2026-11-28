@@ -21,6 +21,8 @@ services:
     volumes: *app-source-volumes
 
   web:
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
     volumes:
       - ./public:/var/www/html/public:ro
 
