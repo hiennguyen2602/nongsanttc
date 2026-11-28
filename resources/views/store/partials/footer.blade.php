@@ -16,7 +16,7 @@
                         </div>
                         <div>
                             <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#f4cd67]">Đồng hành cùng nông sản Việt</p>
-                            <h3 class="text-2xl font-bold leading-tight sm:text-3xl">Cùng TTC phát triển hệ thống phân phối</h3>
+                            <h3 class="text-2xl font-bold leading-tight sm:text-3xl">Cùng MIVI FOOD phát triển hệ thống phân phối</h3>
                             <p class="mt-2 max-w-xl text-sm leading-6 text-white/70">Đăng ký để nhận tư vấn sản phẩm, chính sách hỗ trợ và cơ hội hợp tác lâu dài.</p>
                         </div>
                     </div>
@@ -61,7 +61,7 @@
             {{-- Brand --}}
             <div>
                 <div class="mb-4 flex items-center gap-2">
-                    <div class="flex h-10 w-10 items-center justify-center rounded bg-brand text-sm font-bold text-white">TTC</div>
+                    <div class="flex h-10 w-10 items-center justify-center rounded bg-brand text-[0.65rem] font-bold text-white">MIVI</div>
                     <span class="text-lg font-bold text-slate-800">{{ store_setting('name') }}</span>
                 </div>
                 <ul class="space-y-2 text-sm">

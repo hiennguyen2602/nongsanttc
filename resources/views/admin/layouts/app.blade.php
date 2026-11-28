@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin') — {{ config('admin.name') }}</title>
+    @php($adminBrandName = trim((string) store_setting('name', '')))
+    <title>@yield('title', 'Admin') — {{ $adminBrandName !== '' ? $adminBrandName : 'MIVI FOOD' }}</title>
     @include('partials.favicon')
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>

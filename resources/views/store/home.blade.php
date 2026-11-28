@@ -123,7 +123,7 @@
                 @if ($aboutMainUrl)
                     <img
                         src="{{ $aboutMainUrl }}"
-                        alt="Nông dân TTC"
+                        alt="Nông dân MIVI FOOD"
                         class="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl ring-1 ring-slate-200/50"
                         loading="lazy"
                         decoding="async"
@@ -189,7 +189,7 @@
     </section>
 
     {{-- Sản phẩm --}}
-    <section id="san-pham" class="scroll-section bg-gradient-to-b from-brand-muted/50 to-slate-50 py-20">
+    <section id="san-pham" class="scroll-section bg-gradient-to-b from-brand-muted/50 to-slate-50 pt-20 pb-8 lg:pt-20 lg:pb-10">
         <div class="store-container">
             <div data-reveal="fade-up" class="mb-10 flex items-end justify-between">
                 <div>
@@ -221,7 +221,7 @@
 
     {{-- Banner CTA — không dùng data-reveal (Safari/iPad hay bị opacity:0) --}}
     @if ($banners->isNotEmpty())
-        <section class="banner-cta-section scroll-section bg-slate-50 py-16 lg:py-20">
+        <section class="banner-cta-section scroll-section bg-slate-50 pt-10 pb-8 lg:pt-12 lg:pb-10">
             <div class="store-container">
                 <div class="mb-10 text-center">
                     <span class="mb-2 inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">Khám phá</span>
@@ -294,7 +294,7 @@
     @endif
 
     {{-- Tin tức --}}
-    <section class="scroll-section bg-slate-50 py-20">
+    <section class="scroll-section bg-slate-50 pt-10 pb-20 lg:pt-12">
         <div class="store-container">
             <div data-reveal="fade-up" class="mb-12 text-center">
                 <span data-reveal="line" data-reveal-delay="250" class="mx-auto mb-3 block h-1 w-12 rounded-full bg-brand"></span>

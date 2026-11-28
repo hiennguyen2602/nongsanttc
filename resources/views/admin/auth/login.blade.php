@@ -9,7 +9,7 @@
 <body class="admin-auth font-sans">
     <div class="admin-auth__shell">
         <div class="mb-8 text-center">
-            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gent-accent text-lg font-bold text-white">TTC</div>
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gent-accent text-sm font-bold text-white">MIVI</div>
             <h1 class="text-xl font-semibold text-white">{{ config('admin.name') }}</h1>
             <p class="mt-1 text-sm text-slate-400">Đăng nhập quản trị hệ thống</p>
         </div>
@@ -28,7 +28,7 @@
 
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus class="form-control" placeholder="admin@nongsanttc.local">
+                    <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus class="form-control" placeholder="Email quản trị">
                 </div>
 
                 <div class="mb-3">
