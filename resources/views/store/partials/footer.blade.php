@@ -1,15 +1,35 @@
 <footer id="lien-he" class="mt-auto bg-slate-100 text-slate-600">
     <div class="border-b border-slate-200 bg-slate-100">
-        <div class="store-container grid grid-cols-1 gap-8 py-8 md:grid-cols-2 md:items-center">
-            <div class="footer-newsletter min-w-0">
-                <h3 class="mb-4 text-sm font-bold text-slate-800">Đăng ký trở thành nhà phân phối</h3>
-                <a href="{{ route('npp.index') }}#npp-registration" class="inline-flex w-full items-center justify-center rounded bg-brand px-4 py-2 text-sm font-semibold uppercase text-white hover:bg-brand-dark">
-                    Đăng ký
-                </a>
+        <div class="store-container py-8 sm:py-10">
+            <div class="relative overflow-hidden rounded-2xl bg-[#174d35] px-6 py-8 text-white shadow-[0_12px_35px_rgba(23,77,53,0.16)] sm:px-10 sm:py-10 lg:px-12">
+                <div class="absolute -right-16 -top-24 h-64 w-64 rounded-full border-[36px] border-white/[0.035]"></div>
+                <div class="absolute -bottom-28 right-28 h-48 w-48 rounded-full border-[26px] border-white/[0.035]"></div>
+
+                <div class="relative grid items-center gap-7 md:grid-cols-[1fr_auto]">
+                    <div class="flex items-center gap-5">
+                        <div class="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15 sm:flex" aria-hidden="true">
+                            <svg class="h-8 w-8 text-[#f4cd67]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 21V10"></path>
+                                <path d="M12 10C12 5.8 14.7 3 19 3c.2 4.3-2.6 7-7 7Z"></path>
+                                <path d="M12 14c0-3.2-2.5-5.3-6-5.3-.2 3.3 2.2 5.3 6 5.3Z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#f4cd67]">Đồng hành cùng nông sản Việt</p>
+                            <h3 class="text-2xl font-bold leading-tight sm:text-3xl">Cùng MIVI FOOD phát triển hệ thống phân phối</h3>
+                            <p class="mt-2 max-w-xl text-sm leading-6 text-white/70">Đăng ký để nhận tư vấn sản phẩm, chính sách hỗ trợ và cơ hội hợp tác lâu dài.</p>
+                        </div>
+                    </div>
+
+                    <a href="{{ route('npp.index') }}#npp-registration" class="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#f4cd67] px-6 py-3.5 text-sm font-bold text-[#174d35] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ffe08a] md:w-auto">
+                        Đăng ký nhà phân phối
+                        <span class="text-lg leading-none" aria-hidden="true">→</span>
+                    </a>
+                </div>
             </div>
 
-            <div>
-                <h3 class="mb-4 text-sm font-bold text-slate-800">Kết nối với chúng tôi</h3>
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm font-semibold text-slate-700">Kết nối với chúng tôi</p>
                 <div class="flex flex-wrap gap-2">
                     @if (store_setting('facebook'))
                     @include('store.partials.social-icon-link', [
@@ -41,7 +61,7 @@
             {{-- Brand --}}
             <div>
                 <div class="mb-4 flex items-center gap-2">
-                    <div class="flex h-10 w-10 items-center justify-center rounded bg-brand text-sm font-bold text-white">TTC</div>
+                    <div class="flex h-10 w-10 items-center justify-center rounded bg-brand text-[0.65rem] font-bold text-white">MIVI</div>
                     <span class="text-lg font-bold text-slate-800">{{ store_setting('name') }}</span>
                 </div>
                 <ul class="space-y-2 text-sm">

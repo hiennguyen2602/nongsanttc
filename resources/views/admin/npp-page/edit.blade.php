@@ -19,9 +19,12 @@
         @method('PUT')
 
         @foreach ($sections as $section)
-            <details class="x_panel mb-4" @if ($loop->first) open @endif>
-                <summary class="x_title cursor-pointer">
+            <details class="x_panel group mb-4" @if ($loop->first) open @endif>
+                <summary class="x_title cursor-pointer list-none select-none justify-between gap-4 [&::-webkit-details-marker]:hidden">
                     <h2 class="inline">{{ $section['title'] }}</h2>
+                    <svg class="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
                 </summary>
                 <div class="x_content">
                     <p class="mb-4 text-sm text-slate-500">{{ $section['description'] }}</p>

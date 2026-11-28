@@ -10,9 +10,9 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         User::query()->updateOrCreate(
-            ['email' => 'nongsanttc@gmail.com'],
+            ['email' => 'mivifood@gmail.com'],
             [
-                'name' => 'Nông Sản TTC',
+                'name' => 'MIVI FOOD',
                 'password' => 'Aa123456!',
                 'type' => User::TYPE_ADMIN,
                 'status' => 1,

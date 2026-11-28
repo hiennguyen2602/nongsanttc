@@ -1,4 +1,4 @@
-# Nông Sản TTC
+# MIVI FOOD
 
 Ứng dụng Laravel triển khai bằng Docker Compose. Các thành phần chạy tách riêng theo nhiệm vụ, dùng volume lưu dữ liệu và mạng nội bộ cho kết nối dịch vụ.
 

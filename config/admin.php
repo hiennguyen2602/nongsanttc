@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => 'Nông Sản TTC',
+    'name' => 'MIVI FOOD',
 
     /*
     | Không tick "Ghi nhớ": session SESSION_LIFETIME (mặc định 7 ngày).
@@ -65,15 +65,15 @@ return [
             'admin_only' => true,
         ],
         [
-            'label' => 'Banner',
-            'route' => 'admin.banners.index',
-            'icon' => 'banner',
-            'admin_only' => true,
-        ],
-        [
             'label' => 'Nội dung trang NPP',
             'route' => 'admin.npp-page.edit',
             'icon' => 'news',
+            'admin_only' => true,
+        ],
+        [
+            'label' => 'Banner',
+            'route' => 'admin.banners.index',
+            'icon' => 'banner',
             'admin_only' => true,
         ],
         [
