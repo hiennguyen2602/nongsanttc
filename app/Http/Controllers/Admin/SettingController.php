@@ -18,10 +18,14 @@ class SettingController extends Controller
     /** @var list<string> */
     private const GROUP_ORDER = [
         'general',
-        'seo',
+        'banner',
+        'home_stats',
+        'home_about',
+        'about_page',
+        'product_detail',
         'contact',
         'social',
-        'banner',
+        'seo',
     ];
 
     /** @var array<string, list<string>> */
@@ -49,8 +53,35 @@ class SettingController extends Controller
         'banner' => [
             'hero_desktop',
             'hero_mobile',
+        ],
+        'home_stats' => [
+            'home_stats',
+        ],
+        'home_about' => [
+            'home_about_eyebrow',
+            'home_about_kicker',
+            'home_about_title',
+            'home_about_description',
+            'home_about_commitments',
+            'home_about_badge_value',
+            'home_about_badge_label',
+            'home_about_button_text',
             'about_main',
             'about_small',
+        ],
+        'about_page' => [
+            'about_page_hero_eyebrow',
+            'about_page_hero_title',
+            'about_page_hero_image',
+            'about_page_mission_title',
+            'about_page_mission_description',
+            'about_page_mission_image',
+            'about_page_values_title',
+            'about_page_core_values',
+        ],
+        'product_detail' => [
+            'product_commitments_title',
+            'product_commitments_items',
         ],
     ];
 
@@ -61,6 +92,10 @@ class SettingController extends Controller
         'contact' => 'Contact',
         'social' => 'Social',
         'banner' => 'Banner',
+        'home_stats' => 'Trang chủ — Số liệu',
+        'home_about' => 'Trang chủ — Về chúng tôi',
+        'about_page' => 'Trang — Về chúng tôi',
+        'product_detail' => 'Chi tiết sản phẩm — Cam kết',
     ];
 
     /** @var array<string, int> 1 = nửa cột, 2 = full width trên md */
@@ -85,11 +120,35 @@ class SettingController extends Controller
         'hero_mobile' => 1,
         'about_main' => 1,
         'about_small' => 1,
+        'home_about_eyebrow' => 1,
+        'home_about_kicker' => 1,
+        'home_about_title' => 2,
+        'home_about_description' => 2,
+        'home_about_commitments' => 2,
+        'home_about_badge_value' => 1,
+        'home_about_badge_label' => 1,
+        'home_about_button_text' => 1,
+        'about_page_hero_eyebrow' => 2,
+        'about_page_hero_title' => 2,
+        'about_page_hero_image' => 1,
+        'about_page_mission_title' => 2,
+        'about_page_mission_description' => 2,
+        'about_page_mission_image' => 1,
+        'about_page_values_title' => 2,
+        'about_page_core_values' => 2,
+        'home_stats' => 2,
+        'product_commitments_title' => 2,
+        'product_commitments_items' => 2,
     ];
 
     public function edit(SettingService $settings): View
     {
-        $groups = Setting::query()->orderBy('group')->orderBy('id')->get()->groupBy('group');
+        $groups = Setting::query()
+            ->where('group', '!=', 'npp_page')
+            ->orderBy('group')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('group');
 
         foreach (self::GROUP_KEY_ORDER as $group => $keys) {
             if (! $groups->has($group)) {
@@ -109,7 +168,6 @@ class SettingController extends Controller
 
         $groupLabels = self::GROUP_LABELS;
         $fieldColSpan = self::FIELD_COL_SPAN;
-
         return view('admin.settings.edit', compact('groups', 'groupLabels', 'fieldColSpan'));
     }
 
@@ -126,10 +184,10 @@ class SettingController extends Controller
 
                 try {
                     if ($request->hasFile($key)) {
-                        $uploader->delete($item->value);
                         $folder = 'uploads/settings/' . date('Y/m');
                         $result = $this->uploadSettingImage($uploader, $request->file($key), $folder, $key);
                         $settings->set($key, $result['path']);
+                        $this->deleteSettingImageIfUnreferenced($uploader, $item->value);
                     } elseif ($request->filled($existingField)) {
                         resolve_kept_upload_path(
                             $request->input($existingField),
@@ -138,8 +196,9 @@ class SettingController extends Controller
                             $key,
                         );
                     } elseif ($item->value) {
-                        $uploader->delete($item->value);
+                        $oldPath = $item->value;
                         $settings->set($key, '');
+                        $this->deleteSettingImageIfUnreferenced($uploader, $oldPath);
                     }
                 } catch (RuntimeException $e) {
                     return back()->withErrors([$key => $e->getMessage()])->withInput();
@@ -177,5 +236,14 @@ class SettingController extends Controller
         }
 
         return $uploader->upload($file, $folder);
+    }
+
+    private function deleteSettingImageIfUnreferenced(ImageUploadService $uploader, ?string $path): void
+    {
+        if ($path === null || $path === '' || Setting::query()->where('value', $path)->exists()) {
+            return;
+        }
+
+        $uploader->delete($path);
     }
 }

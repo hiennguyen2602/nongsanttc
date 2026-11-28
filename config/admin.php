@@ -39,8 +39,18 @@ return [
             'icon' => 'news',
         ],
         [
+            'label' => 'Đăng ký NPP',
+            'route' => 'admin.npp-registrations.index',
+            'icon' => 'customers',
+        ],
+        [
             'label' => 'Bài viết',
             'route' => 'admin.posts.index',
+            'icon' => 'news',
+        ],
+        [
+            'label' => 'Chính sách',
+            'route' => 'admin.policies.index',
             'icon' => 'news',
         ],
         [
@@ -58,6 +68,12 @@ return [
             'label' => 'Banner',
             'route' => 'admin.banners.index',
             'icon' => 'banner',
+            'admin_only' => true,
+        ],
+        [
+            'label' => 'Nội dung trang NPP',
+            'route' => 'admin.npp-page.edit',
+            'icon' => 'news',
             'admin_only' => true,
         ],
         [

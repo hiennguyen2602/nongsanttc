@@ -3,6 +3,7 @@
 @section('title', store_setting('name') . ' — ' . store_setting('tagline'))
 @section('meta_description', seo_meta_description(store_setting('tagline')))
 @section('canonical', route('home', absolute: true))
+@section('main_class', 'pb-0')
 
 @push('json-ld')
     @include('partials.seo.json-ld', ['data' => array_filter([
@@ -64,13 +65,6 @@
         @endif
 
         <div class="relative z-10 store-container store-container--hero text-center text-white">
-            <p class="hero-animate font-display mb-3 text-lg italic text-harvest sm:text-xl">{{ store_setting('name') }}</p>
-            <h1 class="hero-animate hero-animate-delay-1 mb-4 text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-                Trải nghiệm nông sản<br><span class="{{ $heroDesktopUrl ? 'text-brand-light' : 'text-harvest' }}">sạch & chân thực</span>
-            </h1>
-            <p class="hero-animate hero-animate-delay-2 mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
-                {{ store_setting('tagline') }}
-            </p>
             <div class="hero-animate hero-animate-delay-3 flex flex-wrap justify-center gap-3">
                 <a href="{{ route('products.index') }}" class="group inline-flex items-center gap-2 rounded-full bg-harvest px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white shadow-lg shadow-harvest/30 transition hover:bg-harvest-dark hover:shadow-xl">
                     Khám phá sản phẩm
@@ -89,27 +83,37 @@
         </a>
     </section>
 
-    {{-- Trust stats — desktop: 4 cột có vạch; mobile: lưới 2×2 gọn --}}
-    <section id="noi-dung" class="scroll-section relative z-10 -mt-1 border-b border-brand/10 bg-white shadow-[0_-20px_40px_-20px_rgba(47,115,72,0.15)]">
-        <div class="store-container home-stats-grid py-6 sm:py-10" data-reveal-group>
-            <div x-data="statCounter(500, '+')" data-reveal="fade-up" class="home-stats-item">
-                <p class="text-[1.75rem] font-bold leading-tight text-brand sm:text-3xl" x-text="current + suffix">0</p>
-                <p class="mt-1 text-xs leading-snug text-slate-500 sm:text-sm">Khách hàng tin dùng</p>
+    @if (count($homeStats) > 0)
+        @php
+            $homeStatsCount = count($homeStats);
+            $homeStatsDesktopColumns = min($homeStatsCount, 4);
+            $homeStatsMobileRowsWithBorder = $homeStatsCount - ($homeStatsCount % 2 === 0 ? 2 : 1);
+        @endphp
+        <section id="noi-dung" class="scroll-section relative z-10 -mt-1 border-b border-brand/10 bg-white shadow-[0_-20px_40px_-20px_rgba(47,115,72,0.15)]">
+            <div
+                class="store-container home-stats-grid py-6 sm:py-10"
+                style="--home-stats-mobile-columns: {{ min($homeStatsCount, 2) }}; --home-stats-desktop-columns: {{ $homeStatsDesktopColumns }};"
+                data-reveal-group
+            >
+                @foreach ($homeStats as $stat)
+                    @php
+                        $hasMobileRightBorder = $loop->iteration % 2 === 1 && ! $loop->last;
+                        $hasMobileBottomBorder = $loop->iteration <= $homeStatsMobileRowsWithBorder;
+                        $hasDesktopLeftBorder = ($loop->iteration - 1) % $homeStatsDesktopColumns !== 0;
+                    @endphp
+                    <div
+                        x-data="statCounter({{ $stat['value'] }})"
+                        data-stat-suffix="{{ $stat['suffix'] }}"
+                        data-reveal="fade-up"
+                        class="home-stats-item {{ $hasMobileRightBorder ? 'home-stats-item--mobile-right' : '' }} {{ $hasMobileBottomBorder ? 'home-stats-item--mobile-bottom' : '' }} {{ $hasDesktopLeftBorder ? 'home-stats-item--desktop-left' : '' }}"
+                    >
+                        <p class="text-[1.75rem] font-bold leading-tight text-brand sm:text-3xl" x-text="current + suffix">0</p>
+                        <p class="mt-1 text-xs leading-snug text-slate-500 sm:text-sm">{{ $stat['label'] }}</p>
+                    </div>
+                @endforeach
             </div>
-            <div x-data="statCounter(120, '+')" data-reveal="fade-up" class="home-stats-item">
-                <p class="text-[1.75rem] font-bold leading-tight text-brand sm:text-3xl" x-text="current + suffix">0</p>
-                <p class="mt-1 text-xs leading-snug text-slate-500 sm:text-sm">Sản phẩm nông sản</p>
-            </div>
-            <div x-data="statCounter(50, '+')" data-reveal="fade-up" class="home-stats-item">
-                <p class="text-[1.75rem] font-bold leading-tight text-brand sm:text-3xl" x-text="current + suffix">0</p>
-                <p class="mt-1 text-xs leading-snug text-slate-500 sm:text-sm">Hộ nông dân liên kết</p>
-            </div>
-            <div x-data="statCounter(15, ' năm')" data-reveal="fade-up" class="home-stats-item">
-                <p class="text-[1.75rem] font-bold leading-tight text-brand sm:text-3xl" x-text="current + suffix">0</p>
-                <p class="mt-1 text-xs leading-snug text-slate-500 sm:text-sm">Kinh nghiệm sản xuất</p>
-            </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     {{-- Giới thiệu --}}
     <section class="scroll-section overflow-hidden bg-white py-20 lg:py-28">
@@ -138,35 +142,48 @@
                         decoding="async"
                     >
                 @endif
-                <div data-reveal="zoom-in" data-reveal-delay="400" class="absolute -bottom-4 left-4 rounded-xl bg-brand px-4 py-3 text-white shadow-lg lg:-bottom-6 lg:left-8">
-                    <p class="text-2xl font-bold">100%</p>
-                    <p class="text-xs text-white/85">Nguồn gốc rõ ràng</p>
-                </div>
+                @if ($homeAbout['badgeValue'] !== '' || $homeAbout['badgeLabel'] !== '')
+                    <div data-reveal="zoom-in" data-reveal-delay="400" class="absolute -bottom-4 left-4 rounded-xl bg-brand px-4 py-3 text-white shadow-lg lg:-bottom-6 lg:left-8">
+                        @if ($homeAbout['badgeValue'] !== '')
+                            <p class="text-2xl font-bold">{{ $homeAbout['badgeValue'] }}</p>
+                        @endif
+                        @if ($homeAbout['badgeLabel'] !== '')
+                            <p class="text-xs text-white/85">{{ $homeAbout['badgeLabel'] }}</p>
+                        @endif
+                    </div>
+                @endif
             </div>
             <div data-reveal="fade-right" class="lg:pl-4">
-                <span class="mb-3 inline-block rounded-full bg-brand-muted px-4 py-1 text-xs font-semibold uppercase tracking-wider text-brand">Về chúng tôi</span>
-                <p class="font-display mb-2 text-lg italic text-brand">Câu chuyện của chúng tôi</p>
-                <h2 class="mb-5 text-2xl font-bold text-slate-900 sm:text-4xl">Hành trình nông sản sạch</h2>
-                <p class="mb-4 text-slate-600 leading-relaxed">
-                    {{ store_setting('name') }} ra đời từ niềm tin rằng mỗi gia đình Việt đều xứng đáng được thưởng thức nông sản an toàn, đậm đà hương vị quê nhà.
-                </p>
-                <p class="mb-8 text-slate-600 leading-relaxed">
-                    Hợp tác trực tiếp với hộ nông dân — kiểm soát chất lượng từ thu hoạch đến đóng gói và vận chuyển.
-                </p>
-                <ul class="mb-8 space-y-3" data-reveal-group>
-                    @foreach (['Chứng nhận VSATTP & OCOP', 'Thu hoạch trong 24h', 'Đóng gói chuẩn quốc tế'] as $item)
-                        <li data-reveal="fade-left" class="flex items-center gap-3 text-sm text-slate-700">
-                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
-                                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            </span>
-                            {{ $item }}
-                        </li>
-                    @endforeach
-                </ul>
-                <a href="{{ route('about') }}" class="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-md transition hover:bg-brand-dark hover:shadow-lg">
-                    Tìm hiểu thêm
+                @if ($homeAbout['eyebrow'] !== '')
+                    <span class="mb-3 inline-block rounded-full bg-brand-muted px-4 py-1 text-xs font-semibold uppercase tracking-wider text-brand">{{ $homeAbout['eyebrow'] }}</span>
+                @endif
+                @if ($homeAbout['kicker'] !== '')
+                    <p class="font-display mb-2 text-lg italic text-brand">{{ $homeAbout['kicker'] }}</p>
+                @endif
+                @if ($homeAbout['title'] !== '')
+                    <h2 class="mb-5 text-2xl font-bold text-slate-900 sm:text-4xl">{{ $homeAbout['title'] }}</h2>
+                @endif
+                @foreach ($aboutDescription as $paragraph)
+                    <p class="{{ $loop->last ? 'mb-8' : 'mb-4' }} whitespace-pre-line leading-relaxed text-slate-600">{{ $paragraph }}</p>
+                @endforeach
+                @if (count($aboutCommitments) > 0)
+                    <ul class="mb-8 space-y-3" data-reveal-group>
+                        @foreach ($aboutCommitments as $item)
+                            <li data-reveal="fade-left" class="flex items-center gap-3 text-sm text-slate-700">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                </span>
+                                {{ $item }}
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+                @if ($homeAbout['buttonText'] !== '')
+                    <a href="{{ route('about') }}" class="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-md transition hover:bg-brand-dark hover:shadow-lg">
+                        {{ $homeAbout['buttonText'] }}
                     <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </a>
+                    </a>
+                @endif
             </div>
         </div>
     </section>
@@ -208,7 +225,6 @@
             <div class="store-container">
                 <div class="mb-10 text-center">
                     <span class="mb-2 inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">Khám phá</span>
-                    <h2 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">Ưu đãi &amp; chương trình</h2>
                 </div>
                 <div class="banner-cta-grid grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
                     @foreach ($banners as $banner)
@@ -282,8 +298,9 @@
         <div class="store-container">
             <div data-reveal="fade-up" class="mb-12 text-center">
                 <span data-reveal="line" data-reveal-delay="250" class="mx-auto mb-3 block h-1 w-12 rounded-full bg-brand"></span>
-                <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">Tin tức &amp; Bài viết</h2>
-                <p class="mt-2 text-sm text-slate-500">Kiến thức nông sản và cập nhật mới nhất</p>
+                <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
+                    <a href="{{ route('posts.index') }}" class="transition-colors hover:text-brand">Tin tức &amp; Bài viết</a>
+                </h2>
             </div>
 
             <div class="grid grid-cols-1 gap-8 md:grid-cols-3" data-reveal-group>
@@ -294,34 +311,7 @@
                 @endforeach
             </div>
 
-            <div data-reveal="fade-up" data-reveal-delay="300" class="mt-12 text-center">
-                <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-2 rounded-full border-2 border-brand px-8 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">
-                    Xem tất cả bài viết
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </a>
-            </div>
         </div>
     </section>
 
-    {{-- CTA cuối trang --}}
-    <section data-reveal="zoom-in" class="scroll-section relative overflow-hidden bg-brand py-16">
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white"></div>
-            <div class="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-harvest"></div>
-        </div>
-        <div class="relative store-container store-container--cta text-center text-white">
-            <h2 class="text-2xl font-bold sm:text-3xl">Trải nghiệm nông sản sạch ngay hôm nay</h2>
-            <p class="mt-3 text-white/85">Đặt hàng online — giao tận nơi — cam kết chất lượng</p>
-            <div class="mt-8 flex flex-wrap justify-center gap-4">
-                <a href="{{ route('products.index') }}" class="rounded-full bg-white px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-brand shadow-lg transition hover:bg-brand-muted">
-                    Mua sắm ngay
-                </a>
-                @if (store_setting('phone'))
-                <a href="tel:{{ preg_replace('/\s+/', '', store_setting('phone')) }}" class="rounded-full border-2 border-white/80 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
-                    {{ store_setting('phone') }}
-                </a>
-                @endif
-            </div>
-        </div>
-    </section>
 @endsection

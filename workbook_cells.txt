@@ -1,0 +1,38 @@
+size 997x27
+merges ['B31:D31', 'B1:D1']
+images 5
+B1=WEBSITE - MIVI FOOD
+B2=1. Tổng quan | C2=Cần làm thêm một trang /nha-phan-phoi trên mivifood.com, giới thiệu xưởng sản xuất trực tiếp, để Nhà phân phối (NPP) xem thông tin, tin tưởng và gửi đăng ký hợp tác. Phần bán lẻ hiện tại giữ nguyên.
+B3=Mục | C3=Nội dung
+B4=Đối tượng | C4=Nhà phân phối khu vực, đại lý bán sỉ, đối tác đặt gia công nhãn riêng (OEM), siêu thị/chuỗi
+B5=Mục tiêu trang | C5=(1) Chứng minh MIVI FOOD có xưởng thật, quy trình rõ, hồ sơ pháp lý đủ; (2) thu đăng ký NPP vào admin
+B6=Đường dẫn | C6=mivifood.com/nha-phan-phoi (đề xuất); thêm mục "Nhà phân phối" vào menu chính và footer
+B7=Bản mô phỏng giao diện
+B8=Cấu trúc trang /nha-phan-phoi
+B10=Khối | C10=Nội dung chính
+B11=Thanh trên cùng | C11=Địa chỉ xưởng, hotline NPP, chuyển ngôn ngữ 
+B12=Header | C12=Logo, menu neo xuống các khối (Về xưởng, Quy trình, Sản phẩm, Chứng nhận, Hợp tác NPP), nút "Đăng ký làm Nhà phân phối"
+B13=Hero | C13=Nhãn "Nhà sản xuất trực tiếp", tiêu đề, đoạn mô tả, 2 nút (Nhận catalogue & bảng giá → form, lưới 3 ảnh xưởng
+B14=Dải số liệu | C14=5 ô: số + mô tả (20+ tỉnh thành; công suất; 3 dây chuyền; OCOP 3 sao; ISO 22000)
+B15=Về chúng tôi | C15=Tiêu đề, 2 đoạn câu chuyện, 4 thẻ lý do tin tưởng (icon, tiêu đề, mô tả)
+B16=Quy trình sản xuất | C16=Tab lọc theo danh mục, thẻ sản phẩm: ảnh, nhãn, tên, mô tả, quy cách, quy cách thùng, HSD. Không hiện giá bán lẻ, không nút mua
+B17=Danh mục sản phẩm
+B18=Chứng nhận | C18=4 thẻ: ảnh scan (bấm phóng to), tên, số hiệu/ngày cấp/cơ quan cấp; dải thông tin pháp nhân (tên công ty, MST, đại diện, năm thành lập)
+B19=Vùng nguyên liệu | C19=2 ảnh + 3 đoạn (ngô nếp, sen, gạo/khoai)
+B20=Chính sách NPP | C20=khối màu nổi bật có nút đặt lịch
+B21=Form đăng ký + footer | C21=Thông tin liên hệ, bản đồ, form 
+B22=Form đăng ký Nhà phân phối | C22=Mỗi lượt gửi form phải vào admin và báo ngay cho TTC trong vòng 1 phút. Đề xuất tách thành mục riêng "Đăng ký NPP" trong admin, không trộn với tin nhắn liên hệ của khách lẻ.
+B23=Trường | C23=Kiểu | D23=Bắt buộc
+B24=Họ và tên | C24=Chữ | D24=Có
+B25=Số điện thoại / Zalo | C25=Chữ | D25=Có
+B26=Tên công ty / cửa hàng | C26=Chữ | D26=Không
+B27=Khu vực phân phối | C27=Chọn tỉnh/thành (34 tỉnh thành sau sáp nhập) | D27=Có
+B28=Kênh bán chính | C28=Chọn: Tạp hóa / bán sỉ; Cửa hàng thực phẩm sạch; Siêu thị / chuỗi; Online / sàn TMĐT; Khác | D28=Có
+B29=Nhu cầu | C29=Chọn: Làm NPP khu vực; Làm đại lý / mua sỉ; Đặt gia công OEM; 
+B30=Ghi chú | C30=Văn bản dài
+B31=Sau khi gửi: hiện lời cảm ơn trên trang, không chuyển trang
+C34=MIVI FOOD NÔNG SẢN SẠCH -> MIVI FOOD MĨ VỊ NHÂN GIAN \nTRẢI NGHIỆM NÔNG SẢN SẠCH & CHÂN THỰC -> bỏ, mĩ vị nhân gian ở dưới này cũng bỏ\nKhám phá sản phẩm và câu chuyện thương hiệu ok, giữ
+C35=Hộ nông dân liên kết:...\nVùng trồng: 20 ha\nNhà phân phối: 20+
+C36=Này a để text đi để e sửa được nhé. Không biết vào đâu để sửa được
+C37=Bỏ chữ kiến thức nông sản và cập nhật mới nhất
+C38=Bỏ và đổi thành liên hệ để trở thành NPP

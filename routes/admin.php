@@ -9,8 +9,11 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\PolicyController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PromotionController;
+use App\Http\Controllers\Admin\NppRegistrationController;
+use App\Http\Controllers\Admin\NppPageContentController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +40,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('products', ProductController::class);
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('posts', PostController::class);
+    Route::resource('policies', PolicyController::class)->except(['show']);
     Route::resource('promotions', PromotionController::class)->except(['show']);
 
     // Chỉ Admin — xem docs/store-logic.md mục 5
@@ -45,6 +49,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::resource('banners', BannerController::class)->except(['show']);
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::get('npp-page', [NppPageContentController::class, 'edit'])->name('npp-page.edit');
+        Route::put('npp-page', [NppPageContentController::class, 'update'])->name('npp-page.update');
     });
 
     Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
@@ -57,4 +63,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
     Route::get('contact-messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('contact-messages.show');
     Route::delete('contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
+
+    Route::get('npp-registrations', [NppRegistrationController::class, 'index'])->name('npp-registrations.index');
+    Route::get('npp-registrations/{nppRegistration}', [NppRegistrationController::class, 'show'])->name('npp-registrations.show');
+    Route::delete('npp-registrations/{nppRegistration}', [NppRegistrationController::class, 'destroy'])->name('npp-registrations.destroy');
 });

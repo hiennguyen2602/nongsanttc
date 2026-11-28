@@ -113,6 +113,36 @@
                     </template>
                 </div>
             </div>
+
+            <div class="x_panel">
+                <div class="x_title"><h3>Thông tin dành cho Nhà phân phối</h3></div>
+                <div class="x_content">
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="form-label">Nhãn sản phẩm</label>
+                            <input type="text" name="npp_label" value="{{ old('npp_label', $product->npp_label ?? '') }}" maxlength="100" class="form-control" placeholder="Ví dụ: OCOP 3 sao">
+                        </div>
+                        <div>
+                            <label class="form-label">Quy cách đóng gói</label>
+                            <input type="text" name="packaging_spec" value="{{ old('packaging_spec', $product->packaging_spec ?? '') }}" maxlength="255" class="form-control">
+                        </div>
+                        <div>
+                            <label class="form-label">Quy cách thùng</label>
+                            <input type="text" name="carton_spec" value="{{ old('carton_spec', $product->carton_spec ?? '') }}" maxlength="255" class="form-control">
+                        </div>
+                        <div>
+                            <label class="form-label">Hạn sử dụng</label>
+                            <input type="text" name="shelf_life" value="{{ old('shelf_life', $product->shelf_life ?? '') }}" maxlength="100" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-check mt-3">
+                        <input type="hidden" name="is_npp_visible" value="0">
+                        <input type="checkbox" name="is_npp_visible" value="1" id="is_npp_visible" class="form-check-input" @checked(old('is_npp_visible', $product->is_npp_visible ?? true))>
+                        <label for="is_npp_visible" class="form-check-label">Hiển thị trong danh mục Nhà phân phối</label>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-500">Các thông tin này chỉ xuất hiện ở trang Nhà phân phối; giá bán lẻ và giỏ hàng không hiển thị tại đó.</p>
+                </div>
+            </div>
         </div>
 
         <div class="space-y-4">

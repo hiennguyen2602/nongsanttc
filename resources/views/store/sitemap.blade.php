@@ -21,4 +21,10 @@
         <lastmod>{{ $post->updated_at->toAtomString() }}</lastmod>
     </url>
 @endforeach
+@foreach ($policies as $policy)
+    <url>
+        <loc>{{ route('policies.show', $policy->slug, absolute: true) }}</loc>
+        <lastmod>{{ $policy->updated_at->toAtomString() }}</lastmod>
+    </url>
+@endforeach
 </urlset>

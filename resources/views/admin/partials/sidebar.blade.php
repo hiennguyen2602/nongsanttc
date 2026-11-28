@@ -74,6 +74,9 @@
                                 @if ($item['route'] === 'admin.contact-messages.index' && ($newContactMessagesCount ?? 0) > 0)
                                     <span class="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white">{{ $newContactMessagesCount }}</span>
                                 @endif
+                                @if ($item['route'] === 'admin.npp-registrations.index' && ($newNppRegistrationsCount ?? 0) > 0)
+                                    <span class="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white">{{ $newNppRegistrationsCount }}</span>
+                                @endif
                             </a>
                         @endif
                     @endif

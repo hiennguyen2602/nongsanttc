@@ -85,6 +85,127 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    Alpine.data('settingsStats', () => ({
+        rows: [],
+        name: '',
+
+        init() {
+            this.name = this.$el.dataset.name;
+            const initial = JSON.parse(this.$el.dataset.initial);
+
+            if (! Array.isArray(initial) || initial.length === 0) {
+                throw new TypeError('Homepage statistics must contain at least one row.');
+            }
+
+            this.rows = initial.map((row) => ({
+                value: String(row.value),
+                suffix: String(row.suffix ?? ''),
+                label: String(row.label),
+            }));
+        },
+
+        add() {
+            this.rows.push({ value: '', suffix: '', label: '' });
+        },
+
+        remove(index) {
+            if (this.rows.length > 1) {
+                this.rows.splice(index, 1);
+            }
+        },
+
+        fieldName(index, field) {
+            return `${this.name}[${index}][${field}]`;
+        },
+    }));
+
+    Alpine.data('settingsCoreValues', () => ({
+        rows: [],
+        name: '',
+
+        init() {
+            this.name = this.$el.dataset.name;
+            const initial = JSON.parse(this.$el.dataset.initial);
+
+            if (! Array.isArray(initial) || initial.length === 0) {
+                throw new TypeError('About page core values must contain at least one row.');
+            }
+
+            this.rows = initial.map((row) => {
+                if (
+                    ! row
+                    || typeof row !== 'object'
+                    || typeof row.title !== 'string'
+                    || ! ['shield', 'heart', 'globe'].includes(row.icon)
+                ) {
+                    throw new TypeError('About page core values contain an invalid entry.');
+                }
+
+                return {
+                    title: row.title,
+                    description: String(row.description ?? ''),
+                    icon: row.icon,
+                };
+            });
+        },
+
+        add() {
+            this.rows.push({ title: '', description: '', icon: 'shield' });
+        },
+
+        remove(index) {
+            if (this.rows.length > 1) {
+                this.rows.splice(index, 1);
+            }
+        },
+
+        fieldName(index, field) {
+            return `${this.name}[${index}][${field}]`;
+        },
+    }));
+
+    Alpine.data('settingsNppRepeater', (name, initial = [], fields = []) => ({
+        name,
+        fields,
+        rows: initial.map((row) => ({ ...row, _imageUrl: row._imageUrl ?? '' })),
+
+        add() {
+            const row = { _imageUrl: '' };
+            this.fields.forEach((field) => {
+                row[field.key] = '';
+            });
+            this.rows.push(row);
+        },
+
+        remove(index) {
+            this.rows.splice(index, 1);
+        },
+
+        fieldName(index, field) {
+            return `${this.name}[${index}][${field}]`;
+        },
+
+        fileName(index) {
+            return `npp_uploads[${this.name}][${index}]`;
+        },
+
+        setImage(index, event) {
+            const file = event.target.files?.[0];
+            if (file) {
+                this.rows[index]._imageUrl = URL.createObjectURL(file);
+            }
+        },
+
+        clearImage(index) {
+            this.rows[index].image = '';
+            this.rows[index]._imageUrl = '';
+            const input = this.$root.querySelector(`input[name="${this.fileName(index)}"]`);
+            if (input) {
+                input.value = '';
+            }
+        },
+    }));
+
     Alpine.data('productImages', (existing = []) => ({
         existing: existing.map((item) => ({ path: item.path, url: item.url })),
         newImages: [],

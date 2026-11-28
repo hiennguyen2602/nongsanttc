@@ -136,6 +136,10 @@ document.addEventListener('alpine:init', () => {
         suffix,
         started: false,
         init() {
+            if (this.$el.hasAttribute('data-stat-suffix')) {
+                this.suffix = this.$el.dataset.statSuffix;
+            }
+
             const observer = new IntersectionObserver(
                 (entries) => {
                     if (entries[0]?.isIntersecting) {

@@ -20,6 +20,7 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/compose.override.yaml
 
 # Temp extraction / mockup files (dev only)
 docx_media/

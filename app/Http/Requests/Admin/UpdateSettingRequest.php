@@ -31,11 +31,29 @@ class UpdateSettingRequest extends FormRequest
     {
         $rules = [];
 
-        foreach (Setting::query()->get() as $item) {
+        foreach (Setting::query()->where('group', '!=', 'npp_page')->get() as $item) {
             $key = $item->key;
 
             if ($item->type === 'image') {
                 $rules[$key] = image_upload_file_rules(['nullable']);
+                continue;
+            }
+
+            if ($item->type === 'repeater' && $key === 'home_stats') {
+                $rules[$key] = ['required', 'array'];
+                $rules[$key . '.*'] = ['required', 'array'];
+                $rules[$key . '.*.value'] = ['required', 'integer', 'min:0', 'max:999999999'];
+                $rules[$key . '.*.suffix'] = ['nullable', 'string', 'max:30'];
+                $rules[$key . '.*.label'] = ['required', 'string', 'max:255'];
+                continue;
+            }
+
+            if ($item->type === 'repeater' && $key === 'about_page_core_values') {
+                $rules[$key] = ['required', 'array', 'min:1'];
+                $rules[$key . '.*'] = ['required', 'array'];
+                $rules[$key . '.*.title'] = ['required', 'string', 'max:255'];
+                $rules[$key . '.*.description'] = ['nullable', 'string', 'max:5000'];
+                $rules[$key . '.*.icon'] = ['required', 'string', 'in:shield,heart,globe'];
                 continue;
             }
 
@@ -82,6 +100,13 @@ class UpdateSettingRequest extends FormRequest
                 '*.url' => 'URL không hợp lệ.',
                 '*.email' => 'Email không hợp lệ.',
                 '*.max' => 'Giá trị vượt quá giới hạn cho phép.',
+                'home_stats.*.value.required' => 'Vui lòng nhập số liệu cho từng ô.',
+                'home_stats.*.value.integer' => 'Số liệu phải là số nguyên.',
+                'home_stats.*.label.required' => 'Vui lòng nhập nhãn cho từng ô số liệu.',
+                'about_page_core_values.required' => 'Vui lòng giữ ít nhất một giá trị cốt lõi.',
+                'about_page_core_values.min' => 'Vui lòng giữ ít nhất một giá trị cốt lõi.',
+                'about_page_core_values.*.title.required' => 'Vui lòng nhập tiêu đề cho từng giá trị cốt lõi.',
+                'about_page_core_values.*.icon.in' => 'Vui lòng chọn icon hợp lệ.',
             ],
         );
     }

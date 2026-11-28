@@ -246,19 +246,25 @@
 
             {{-- Cam kết — sidebar --}}
             <div class="lg:col-span-3">
+                @if ($productCommitmentTitle !== '' || count($productCommitments) > 0)
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-5">
-                    <h2 class="mb-4 font-bold text-brand">{{ store_setting('name') }} Cam kết</h2>
+                    @if ($productCommitmentTitle !== '')
+                        <h2 class="mb-4 font-bold text-brand">{{ $productCommitmentTitle }}</h2>
+                    @endif
+                    @if (count($productCommitments) > 0)
                     <ul class="space-y-3">
-                        @foreach (config('store.commitments') as $item)
+                        @foreach ($productCommitments as $item)
                             <li class="flex items-start gap-3 text-sm text-slate-700">
                                 <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
                                     <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                                 </span>
-                                {{ $item['text'] }}
+                                {{ $item }}
                             </li>
                         @endforeach
                     </ul>
+                    @endif
                 </div>
+                @endif
             </div>
         </div>
 

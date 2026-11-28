@@ -5,8 +5,10 @@ use App\Http\Controllers\Store\CartController;
 use App\Http\Controllers\Store\CheckoutController;
 use App\Http\Controllers\Store\HomeController;
 use App\Http\Controllers\Store\PageController;
+use App\Http\Controllers\Store\PolicyController;
 use App\Http\Controllers\Store\PostController;
 use App\Http\Controllers\Store\ProductController;
+use App\Http\Controllers\Store\NppController;
 use App\Http\Controllers\Store\RobotsController;
 use App\Http\Controllers\Store\SitemapController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +22,9 @@ Route::get('/san-pham/{slug}', [ProductController::class, 'show'])->name('produc
 Route::get('/tin-tuc', [PostController::class, 'index'])->name('posts.index');
 Route::get('/tin-tuc/{slug}', [PostController::class, 'show'])->name('posts.show');
 Route::get('/ve-chung-toi', [PageController::class, 'about'])->name('about');
+Route::get('/nha-phan-phoi', [NppController::class, 'index'])->name('npp.index');
+Route::post('/nha-phan-phoi', [NppController::class, 'store'])->middleware('throttle:5,1')->name('npp.store');
+Route::get('/chinh-sach/{slug}', [PolicyController::class, 'show'])->name('policies.show');
 Route::get('/lien-he', [ContactController::class, 'index'])->name('contact');
 // Giới hạn request theo IP — chi tiết: docs/store-logic.md
 Route::post('/lien-he', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');

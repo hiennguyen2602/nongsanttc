@@ -17,8 +17,9 @@
     </div>
 
     <div class="ml-auto flex items-center gap-2 sm:gap-4">
-        <a href="{{ url('/') }}" target="_blank" class="admin-link hidden text-sm sm:inline">
-            Xem website →
+        <a href="{{ url('/') }}" target="_blank" rel="noopener" class="admin-link inline-flex shrink-0 whitespace-nowrap text-xs sm:text-sm">
+            <span class="sm:hidden">Xem web</span>
+            <span class="hidden sm:inline">Xem website →</span>
         </a>
 
         <div class="relative" x-data="{ open: false }">

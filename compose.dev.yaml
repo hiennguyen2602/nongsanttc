@@ -1,0 +1,68 @@
+x-app-source-volumes: &app-source-volumes
+  - ./app:/var/www/html/app
+  - ./bootstrap/app.php:/var/www/html/bootstrap/app.php:ro
+  - ./bootstrap/providers.php:/var/www/html/bootstrap/providers.php:ro
+  - ./config:/var/www/html/config
+  - ./database:/var/www/html/database
+  - ./lang:/var/www/html/lang
+  - ./resources:/var/www/html/resources
+  - ./routes:/var/www/html/routes
+  - ./artisan:/var/www/html/artisan
+  - ./public:/var/www/html/public
+
+services:
+  app:
+    volumes: *app-source-volumes
+
+  scheduler:
+    volumes: *app-source-volumes
+
+  worker:
+    volumes: *app-source-volumes
+
+  web:
+    volumes:
+      - ./public:/var/www/html/public:ro
+
+  vite:
+    image: node:22-alpine
+    working_dir: /app
+    command:
+      - sh
+      - -c
+      - npm ci && npm run dev -- --host 0.0.0.0
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "300"
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./package.json:/app/package.json:ro
+      - ./package-lock.json:/app/package-lock.json:ro
+      - ./vite.config.js:/app/vite.config.js:ro
+      - ./.gitignore:/app/.gitignore:ro
+      - ./app:/app/app:ro
+      - ./bootstrap/app.php:/app/bootstrap/app.php:ro
+      - ./bootstrap/providers.php:/app/bootstrap/providers.php:ro
+      - ./config:/app/config:ro
+      - ./database:/app/database:ro
+      - ./lang:/app/lang:ro
+      - ./resources:/app/resources
+      - ./routes:/app/routes:ro
+      - ./vendor:/app/vendor:ro
+      - ./public:/app/public
+      - app-storage:/app/storage:ro
+      - vite-node-modules:/app/node_modules
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:5173/@vite/client').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  vite-node-modules:
