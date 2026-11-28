@@ -53,7 +53,7 @@ class UpdateSettingRequest extends FormRequest
                 $rules[$key . '.*'] = ['required', 'array'];
                 $rules[$key . '.*.title'] = ['required', 'string', 'max:255'];
                 $rules[$key . '.*.description'] = ['nullable', 'string', 'max:5000'];
-                $rules[$key . '.*.icon'] = ['required', 'string', 'in:shield,heart,globe'];
+                $rules[$key . '.*.icon'] = ['required', 'string', 'in:shield,heart,globe,leaf,star,check,users,sprout,sun'];
                 continue;
             }
 
