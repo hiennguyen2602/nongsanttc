@@ -18,7 +18,7 @@
 <body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased">
     @include('store.partials.header')
 
-    <main class="flex-1 pb-24 sm:pb-28">
+    <main class="flex-1 @yield('main_class', 'pb-24 sm:pb-28')">
         @yield('content')
     </main>
 

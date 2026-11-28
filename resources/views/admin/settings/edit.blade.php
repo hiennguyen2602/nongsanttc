@@ -20,7 +20,7 @@
                             @php
                                 $colSpan = $fieldColSpan[$item->key] ?? ($item->type === 'textarea' ? 2 : 1);
                             @endphp
-                            <div class="mb-3 {{ $colSpan === 2 ? 'md:col-span-2' : '' }}">
+                            <div class="mb-3 {{ $colSpan === 2 ? 'md:col-span-2' : '' }} {{ $item->key === 'about_main' ? 'md:col-start-1' : '' }}">
                                 @if ($item->type === 'image')
                                     @php
                                         $existingSettingImage = $item->value
@@ -39,6 +39,10 @@
                                         'existingField' => 'existing_' . $item->key,
                                         'hint' => $settingImageHint,
                                     ])
+                                @elseif ($item->type === 'repeater' && $item->key === 'home_stats')
+                                    @include('admin.settings.partials.home-stats-repeater', ['item' => $item])
+                                @elseif ($item->type === 'repeater' && $item->key === 'about_page_core_values')
+                                    @include('admin.settings.partials.about-core-values-repeater', ['item' => $item])
                                 @else
                                     <label class="form-label">{{ $item->label ?? $item->key }}</label>
 

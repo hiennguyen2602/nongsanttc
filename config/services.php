@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'zalo' => [
+        'oa_access_token' => env('ZALO_OA_ACCESS_TOKEN'),
+        'recipient_user_id' => env('ZALO_OA_RECIPIENT_USER_ID'),
+        'message_url' => 'https://openapi.zalo.me/v3.0/oa/message/cs',
+    ],
+
 ];

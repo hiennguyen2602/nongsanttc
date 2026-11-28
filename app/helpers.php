@@ -48,7 +48,7 @@ if (! function_exists('generate_unique_sku')) {
 }
 
 if (! function_exists('store_media_has_variants')) {
-    /** Ảnh upload sản phẩm có bộ thumbnail/medium/large; banner/post/settings/ảnh tĩnh thì không. */
+    /** Ảnh upload sản phẩm và NPP có bộ thumbnail/medium/large; ảnh tĩnh khác thì không. */
     function store_media_has_variants(string $path): bool
     {
         $path = ltrim(str_replace('\\', '/', $path), '/');
@@ -57,7 +57,7 @@ if (! function_exists('store_media_has_variants')) {
             return false;
         }
 
-        return str_starts_with($path, 'uploads/products/');
+        return str_starts_with($path, 'uploads/products/') || str_starts_with($path, 'uploads/npp/');
     }
 }
 

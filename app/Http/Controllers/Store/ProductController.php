@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Promotion;
 use App\Services\RecentlyViewedService;
+use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -32,7 +33,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function show(string $slug, RecentlyViewedService $recentlyViewed): View
+    public function show(string $slug, RecentlyViewedService $recentlyViewed, SettingService $settings): View
     {
         $product = Product::query()
             ->where('slug', $slug)
@@ -41,9 +42,19 @@ class ProductController extends Controller
             ->firstOrFail();
 
         $recentlyViewed->track($product->id);
+        $productCommitmentTitle = (string) $settings->get('product_commitments_title', '');
+        $productCommitments = array_values(array_filter(
+            array_map(
+                'trim',
+                preg_split('/\R/u', (string) $settings->get('product_commitments_items', ''), -1, PREG_SPLIT_NO_EMPTY) ?: [],
+            ),
+            static fn (string $item): bool => $item !== '',
+        ));
 
         return view('store.products.show', [
             'product' => $product,
+            'productCommitmentTitle' => $productCommitmentTitle,
+            'productCommitments' => $productCommitments,
             'relatedProducts' => Product::query()
                 ->where('is_active', true)
                 ->where('id', '!=', $product->id)

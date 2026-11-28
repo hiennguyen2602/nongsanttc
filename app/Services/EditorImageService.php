@@ -2,8 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\Post;
-use App\Models\Product;
 use Illuminate\Support\Str;
 
 class EditorImageService
@@ -34,30 +32,6 @@ class EditorImageService
                 $paths[] = $normalized;
             }
         }
-
-        return array_values(array_unique($paths));
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    public function collectReferencedPathsFromDatabase(): array
-    {
-        $paths = [];
-
-        Post::query()
-            ->whereNotNull('content')
-            ->pluck('content')
-            ->each(function (?string $content) use (&$paths) {
-                $paths = array_merge($paths, $this->extractPaths($content));
-            });
-
-        Product::query()
-            ->whereNotNull('description')
-            ->pluck('description')
-            ->each(function (?string $description) use (&$paths) {
-                $paths = array_merge($paths, $this->extractPaths($description));
-            });
 
         return array_values(array_unique($paths));
     }

@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Order;
+use App\Models\NppRegistration;
+use App\Models\Policy;
 use App\Services\CartService;
 use App\Services\SettingService;
 use Illuminate\Auth\Notifications\ResetPassword;
@@ -39,11 +41,16 @@ class AppServiceProvider extends ServiceProvider
                 'footerCategories',
                 Category::query()->orderBy('sort_order')->get(['name', 'slug'])
             );
+            $view->with(
+                'footerPolicies',
+                Policy::query()->orderBy('id')->get(['title', 'slug'])
+            );
         });
 
         View::composer('admin.partials.sidebar', function ($view) {
             $view->with('newOrdersCount', Order::query()->new()->count());
             $view->with('newContactMessagesCount', ContactMessage::query()->new()->count());
+            $view->with('newNppRegistrationsCount', NppRegistration::query()->new()->count());
         });
 
         Paginator::defaultView('partials.pagination');

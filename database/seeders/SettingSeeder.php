@@ -28,8 +28,8 @@ class SettingSeeder extends Seeder
             ['group' => 'social', 'key' => 'tiktok', 'value' => '', 'type' => 'url', 'label' => 'TikTok'],
             ['group' => 'banner', 'key' => 'hero_desktop', 'value' => '', 'type' => 'image', 'label' => 'Banner header (Desktop)'],
             ['group' => 'banner', 'key' => 'hero_mobile', 'value' => '', 'type' => 'image', 'label' => 'Banner header (Mobile)'],
-            ['group' => 'banner', 'key' => 'about_main', 'value' => '', 'type' => 'image', 'label' => 'Ảnh giới thiệu chính'],
-            ['group' => 'banner', 'key' => 'about_small', 'value' => '', 'type' => 'image', 'label' => 'Ảnh giới thiệu phụ'],
+            ['group' => 'home_about', 'key' => 'about_main', 'value' => '', 'type' => 'image', 'label' => 'Ảnh giới thiệu chính'],
+            ['group' => 'home_about', 'key' => 'about_small', 'value' => '', 'type' => 'image', 'label' => 'Ảnh giới thiệu phụ'],
         ];
 
         foreach ($settings as $setting) {

@@ -19,6 +19,7 @@ class OrderService
     public function __construct(
         private CartService $cart,
         private CustomerService $customers,
+        private ZaloOaNotifier $zalo,
     ) {}
 
     public function createFromCart(array $customer, ?string $promoCode = null): Order
@@ -96,19 +97,19 @@ class OrderService
     {
         $email = store_setting('email');
 
-        if (! filled($email)) {
-            return;
+        if (filled($email)) {
+            try {
+                Mail::to($email)->queue(new NewOrderMail($order));
+            } catch (\Throwable $e) {
+                Log::error('Failed to queue new order notification.', [
+                    'order_id' => $order->id,
+                    'email' => $email,
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
 
-        try {
-            Mail::to($email)->queue(new NewOrderMail($order));
-        } catch (\Throwable $e) {
-            Log::error('Failed to queue new order notification.', [
-                'order_id' => $order->id,
-                'email' => $email,
-                'error' => $e->getMessage(),
-            ]);
-        }
+        $this->zalo->sendNewOrder($order);
     }
 
     private function generateOrderCode(): string

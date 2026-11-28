@@ -19,6 +19,18 @@ PHP-FPM dùng PHP 8.5.12, đã bao gồm bản vá cho CVE-2026-109618 và CVE-2
 
 Tách tiến trình giúp có thể tăng số PHP app hoặc worker độc lập trên một máy chủ. Nginx phân giải địa chỉ service `app` động để theo kịp thay đổi container. Compose vẫn chỉ điều phối trên một máy chủ; multi-host/HA cần load balancer và dịch vụ dữ liệu dùng chung hoặc managed.
 
+## Phát triển local với Docker
+
+Khởi động môi trường local một lần từ PowerShell tại thư mục dự án:
+
+```powershell
+.\dc-local.ps1
+```
+
+Compose development mount source vào các container PHP/Nginx và chạy Vite HMR trên cổng `5173`. Khi stack đang chạy, thay đổi Blade/PHP được app đọc trực tiếp; thay đổi JS/CSS được Vite theo dõi và trình duyệt cập nhật mà không cần build lại image. Chỉ cần chạy lại script nếu dừng stack hoặc thay đổi dependency npm; script không chạy migration.
+
+Development overlay này chỉ dùng local. `dc-prod` chỉ nạp `compose.yaml` và `compose.prod.yaml`, không nạp `compose.dev.yaml`.
+
 ## Triển khai trên máy chủ riêng
 
 Hướng dẫn này dành cho một VPS chạy riêng Nông Sản TTC, không dùng chung Docker network hay Compose stack với dự án khác. Theo cách triển khai của Manager Stock, Nginx và Laravel chạy trong Docker Compose; Nginx phục vụ HTTP/HTTPS trực tiếp ở cổng 80/443, còn Certbot trên VPS quản lý chứng chỉ Let's Encrypt. Ví dụ dùng Ubuntu 22.04/24.04 và thư mục `/var/www/nongsanttc`.

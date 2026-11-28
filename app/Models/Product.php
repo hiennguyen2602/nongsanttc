@@ -14,6 +14,7 @@ class Product extends Model
     protected $fillable = [
         'category_id', 'name', 'slug', 'sku', 'description', 'meta_title', 'meta_description',
         'price', 'sale_price', 'image', 'gallery', 'is_featured', 'is_active', 'stock',
+        'npp_label', 'packaging_spec', 'carton_spec', 'shelf_life', 'is_npp_visible',
     ];
 
     protected function casts(): array
@@ -22,6 +23,7 @@ class Product extends Model
             'gallery' => 'array',
             'is_featured' => 'boolean',
             'is_active' => 'boolean',
+            'is_npp_visible' => 'boolean',
         ];
     }
 
