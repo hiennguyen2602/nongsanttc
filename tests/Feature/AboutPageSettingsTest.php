@@ -35,7 +35,7 @@ class AboutPageSettingsTest extends TestCase
                 ['title' => 'Care', 'description' => 'Care description', 'icon' => 'shield'],
                 ['title' => 'Trust', 'description' => 'Trust description', 'icon' => 'heart'],
                 ['title' => 'Sustainability', 'description' => 'Sustainable description', 'icon' => 'globe'],
-                ['title' => 'Customer added value', 'description' => 'Additional description', 'icon' => 'shield'],
+                ['title' => 'Customer added value', 'description' => 'Additional description', 'icon' => 'leaf'],
             ], JSON_THROW_ON_ERROR),
         ]);
 
@@ -52,6 +52,7 @@ class AboutPageSettingsTest extends TestCase
             ->assertSee('Trust')
             ->assertSee('Sustainability')
             ->assertSee('Customer added value')
+            ->assertSee('M20.5 3.5C10 3.5 4 7 4 13c0 3 2 5 5 5 6 0 9.5-6 11.5-14.5Z', false)
             ->assertSee('grid grid-cols-1 gap-8 md:grid-cols-3')
             ->assertSee('uploads/page-hero.jpg')
             ->assertSee('uploads/page-mission.jpg')

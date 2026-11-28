@@ -34,7 +34,7 @@ class PageController extends Controller
                 || ! array_key_exists('description', $coreValue)
                 || (! is_string($coreValue['description']) && $coreValue['description'] !== null)
                 || ! array_key_exists('icon', $coreValue)
-                || ! in_array($coreValue['icon'], ['shield', 'heart', 'globe'], true)
+                || ! in_array($coreValue['icon'], ['shield', 'heart', 'globe', 'leaf', 'star', 'check', 'users', 'sprout', 'sun'], true)
             ) {
                 throw new \UnexpectedValueException('About page core values contain an invalid entry.');
             }

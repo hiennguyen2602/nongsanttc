@@ -16,11 +16,37 @@
                 </div>
                 <div>
                     <label class="form-label">Icon</label>
-                    <select required class="form-control" x-model="row.icon" :name="fieldName(index, 'icon')">
-                        <option value="shield">Huy hiệu — Chất lượng</option>
-                        <option value="heart">Trái tim — Tận tâm</option>
-                        <option value="globe">Địa cầu — Bền vững</option>
-                    </select>
+                    <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Chọn icon">
+                        @foreach ([
+                            'shield' => 'Huy hiệu',
+                            'heart' => 'Trái tim',
+                            'globe' => 'Địa cầu',
+                            'leaf' => 'Lá',
+                            'star' => 'Ngôi sao',
+                            'check' => 'Xác nhận',
+                            'users' => 'Cộng đồng',
+                            'sprout' => 'Mầm cây',
+                            'sun' => 'Mặt trời',
+                        ] as $icon => $iconLabel)
+                            <label class="cursor-pointer">
+                                <input
+                                    type="radio"
+                                    class="peer sr-only"
+                                    :name="fieldName(index, 'icon')"
+                                    value="{{ $icon }}"
+                                    x-model="row.icon"
+                                    required
+                                    aria-label="{{ $iconLabel }}"
+                                >
+                                <span
+                                    class="flex h-11 w-11 items-center justify-center rounded-lg border transition peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2"
+                                    :class="row.icon === '{{ $icon }}' ? 'border-brand bg-brand/10 text-brand' : 'border-slate-200 bg-white text-slate-500 hover:border-brand/50 hover:text-brand'"
+                                >
+                                    @include('store.partials.core-value-icon', ['icon' => $icon])
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
                 </div>
                 <div class="md:col-span-2">
                     <label class="form-label">Mô tả</label>

@@ -136,7 +136,7 @@ document.addEventListener('alpine:init', () => {
                     ! row
                     || typeof row !== 'object'
                     || typeof row.title !== 'string'
-                    || ! ['shield', 'heart', 'globe'].includes(row.icon)
+                    || ! ['shield', 'heart', 'globe', 'leaf', 'star', 'check', 'users', 'sprout', 'sun'].includes(row.icon)
                 ) {
                     throw new TypeError('About page core values contain an invalid entry.');
                 }
