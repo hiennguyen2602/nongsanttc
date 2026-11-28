@@ -11,7 +11,7 @@ return new class extends Migration
         $now = now();
         $siteName = trim((string) DB::table('settings')->where('key', 'name')->value('value'));
         if ($siteName === '') {
-            $siteName = 'Nông Sản TTC';
+            $siteName = 'Mivi Food';
         }
 
         $settings = [

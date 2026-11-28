@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => 'Nông Sản TTC',
+    'name' => 'MIVI FOOD',
 
     /*
     | Không tick "Ghi nhớ": session SESSION_LIFETIME (mặc định 7 ngày).
